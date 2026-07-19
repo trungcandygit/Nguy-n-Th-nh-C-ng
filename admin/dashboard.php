@@ -6,6 +6,9 @@ $pdo = getDbConnection();
 $soSinhVien = (int) $pdo->query('SELECT COUNT(*) AS c FROM tbl_sinhvien')->fetch()['c'];
 $soMonHoc = (int) $pdo->query('SELECT COUNT(*) AS c FROM tbl_monhoc')->fetch()['c'];
 $soDiem = (int) $pdo->query('SELECT COUNT(*) AS c FROM tbl_diem')->fetch()['c'];
+$soLop = (int) $pdo->query('SELECT COUNT(DISTINCT malop) AS c FROM tbl_sinhvien')->fetch()['c'];
+
+$activeNav = 'dashboard';
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -16,30 +19,40 @@ $soDiem = (int) $pdo->query('SELECT COUNT(*) AS c FROM tbl_diem')->fetch()['c'];
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
-  <?php include __DIR__ . '/../includes/admin_nav.php'; ?>
-  <div class="container">
-    <h1>Xin chào, <?= e($_SESSION['admin_fullname']) ?> 👋</h1>
-    <p style="color:#64748b;">Tổng quan hệ thống quản lý sinh viên.</p>
+  <div class="app-shell">
+    <?php include __DIR__ . '/../includes/admin_nav.php'; ?>
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Xin chào, <?= e($_SESSION['admin_fullname']) ?> 👋</h1>
+          <p>Tổng quan hệ thống quản lý sinh viên.</p>
+        </div>
+      </div>
 
-    <div class="profile-box">
-      <div class="item">
-        <div class="label">Tổng số sinh viên</div>
-        <div class="value"><?= $soSinhVien ?></div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">👥 Tổng số sinh viên</div>
+          <div class="stat-value accent"><?= $soSinhVien ?></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">🏫 Số lớp</div>
+          <div class="stat-value"><?= $soLop ?></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">📖 Tổng số môn học</div>
+          <div class="stat-value"><?= $soMonHoc ?></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">📝 Số bản ghi điểm</div>
+          <div class="stat-value"><?= $soDiem ?></div>
+        </div>
       </div>
-      <div class="item">
-        <div class="label">Tổng số môn học</div>
-        <div class="value"><?= $soMonHoc ?></div>
-      </div>
-      <div class="item">
-        <div class="label">Số bản ghi điểm</div>
-        <div class="value"><?= $soDiem ?></div>
-      </div>
-    </div>
 
-    <div style="display:flex; gap:12px;">
-      <a class="btn" href="students.php">Quản lý sinh viên</a>
-      <a class="btn btn-secondary" href="grades.php">Cập nhật điểm</a>
-    </div>
+      <div style="display:flex; gap:12px;">
+        <a class="btn" href="students.php">👥 Quản lý sinh viên</a>
+        <a class="btn btn-secondary" href="grades.php">📝 Cập nhật điểm</a>
+      </div>
+    </main>
   </div>
 </body>
 </html>

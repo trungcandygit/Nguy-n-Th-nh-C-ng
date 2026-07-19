@@ -39,27 +39,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
-  <div class="center-page">
-    <div class="card login-card">
-      <h1>Đăng nhập Sinh viên</h1>
-      <p class="subtitle">Nhập Mã sinh viên và Mật khẩu để tra cứu điểm.</p>
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-visual">
+        <span class="glyph">🎓</span>
+        <h2>Cổng tra cứu điểm Sinh viên</h2>
+        <p>Đăng nhập bằng Mã sinh viên để xem hồ sơ cá nhân và bảng điểm các môn học theo thời gian thực. Mọi truy cập đều chỉ ở chế độ xem, dữ liệu điểm của bạn luôn được bảo mật.</p>
+      </div>
+      <div class="auth-form-panel">
+        <h1>Đăng nhập Sinh viên</h1>
+        <p class="subtitle">Nhập Mã sinh viên và Mật khẩu để tiếp tục.</p>
 
-      <?php if ($error): ?>
-        <div class="alert alert-error"><?= e($error) ?></div>
-      <?php endif; ?>
+        <?php if ($error): ?>
+          <div class="alert alert-error">⚠️ <?= e($error) ?></div>
+        <?php endif; ?>
 
-      <form method="post" action="login.php" novalidate>
-        <div class="form-group">
-          <label for="masv">Mã sinh viên</label>
-          <input type="text" id="masv" name="masv" value="<?= e($_POST['masv'] ?? '') ?>" required autofocus>
-        </div>
-        <div class="form-group">
-          <label for="matkhau">Mật khẩu</label>
-          <input type="password" id="matkhau" name="matkhau" required>
-        </div>
-        <button type="submit" class="btn btn-full">Đăng nhập</button>
-      </form>
-      <p style="text-align:center; margin-top:16px;"><a href="../index.php">&larr; Về trang chủ</a></p>
+        <form method="post" action="login.php" novalidate>
+          <div class="form-group">
+            <label for="masv">Mã sinh viên</label>
+            <input type="text" id="masv" name="masv" value="<?= e($_POST['masv'] ?? '') ?>" required autofocus placeholder="VD: K23DTCN494">
+          </div>
+          <div class="form-group">
+            <label for="matkhau">Mật khẩu</label>
+            <input type="password" id="matkhau" name="matkhau" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-full">Đăng nhập</button>
+        </form>
+        <p style="text-align:center; margin-top:18px; font-size:14px;"><a href="../index.php">&larr; Về trang chủ</a></p>
+      </div>
     </div>
   </div>
 </body>

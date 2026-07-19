@@ -81,6 +81,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$activeNav = 'students';
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -91,45 +93,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
-  <?php include __DIR__ . '/../includes/admin_nav.php'; ?>
-  <div class="container">
-    <h1><?= $isEdit ? 'Sửa thông tin sinh viên' : 'Thêm sinh viên mới' ?></h1>
+  <div class="app-shell">
+    <?php include __DIR__ . '/../includes/admin_nav.php'; ?>
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1><?= $isEdit ? '✏️ Sửa thông tin sinh viên' : '➕ Thêm sinh viên mới' ?></h1>
+          <p><?= $isEdit ? 'Cập nhật hồ sơ cho mã sinh viên ' . e($editingMasv) : 'Điền đầy đủ thông tin để tạo hồ sơ mới' ?></p>
+        </div>
+      </div>
 
-    <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
+      <?php if ($error): ?><div class="alert alert-error">⚠️ <?= e($error) ?></div><?php endif; ?>
 
-    <div class="card" style="max-width:480px;">
-      <form method="post" action="student_form.php" novalidate>
-        <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
-        <input type="hidden" name="original_masv" value="<?= e($editingMasv) ?>">
+      <div class="card" style="max-width:480px;">
+        <form method="post" action="student_form.php" novalidate>
+          <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
+          <input type="hidden" name="original_masv" value="<?= e($editingMasv) ?>">
 
-        <div class="form-group">
-          <label for="masv">Mã sinh viên</label>
-          <input type="text" id="masv" name="masv" maxlength="20" value="<?= e($form['masv']) ?>"
-                 <?= $isEdit ? 'readonly' : 'required autofocus' ?>>
-        </div>
-        <div class="form-group">
-          <label for="hoten">Họ và tên</label>
-          <input type="text" id="hoten" name="hoten" maxlength="100" value="<?= e($form['hoten']) ?>" required>
-        </div>
-        <div class="form-group">
-          <label for="ngaysinh">Ngày sinh</label>
-          <input type="date" id="ngaysinh" name="ngaysinh" value="<?= e($form['ngaysinh']) ?>">
-        </div>
-        <div class="form-group">
-          <label for="malop">Lớp</label>
-          <input type="text" id="malop" name="malop" maxlength="50" value="<?= e($form['malop']) ?>" required>
-        </div>
-        <div class="form-group">
-          <label for="matkhau">Mật khẩu <?= $isEdit ? '(để trống nếu không đổi)' : '' ?></label>
-          <input type="password" id="matkhau" name="matkhau" <?= $isEdit ? '' : 'required' ?>>
-        </div>
+          <div class="form-group">
+            <label for="masv">Mã sinh viên</label>
+            <input type="text" id="masv" name="masv" maxlength="20" value="<?= e($form['masv']) ?>"
+                   <?= $isEdit ? 'readonly' : 'required autofocus placeholder="VD: K23DTCN500"' ?>>
+          </div>
+          <div class="form-group">
+            <label for="hoten">Họ và tên</label>
+            <input type="text" id="hoten" name="hoten" maxlength="100" value="<?= e($form['hoten']) ?>" required>
+          </div>
+          <div class="form-group">
+            <label for="ngaysinh">Ngày sinh</label>
+            <input type="date" id="ngaysinh" name="ngaysinh" value="<?= e($form['ngaysinh']) ?>">
+          </div>
+          <div class="form-group">
+            <label for="malop">Lớp</label>
+            <input type="text" id="malop" name="malop" maxlength="50" value="<?= e($form['malop']) ?>" required>
+          </div>
+          <div class="form-group">
+            <label for="matkhau">Mật khẩu <?= $isEdit ? '(để trống nếu không đổi)' : '' ?></label>
+            <input type="password" id="matkhau" name="matkhau" <?= $isEdit ? '' : 'required' ?>>
+          </div>
 
-        <div style="display:flex; gap:10px;">
-          <button type="submit" class="btn">Lưu</button>
-          <a class="btn btn-secondary" href="students.php">Hủy</a>
-        </div>
-      </form>
-    </div>
+          <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn">💾 Lưu</button>
+            <a class="btn btn-secondary" href="students.php">Hủy</a>
+          </div>
+        </form>
+      </div>
+    </main>
   </div>
 </body>
 </html>

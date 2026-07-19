@@ -39,27 +39,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
-  <div class="center-page">
-    <div class="card login-card">
-      <h1>Đăng nhập Quản trị viên</h1>
-      <p class="subtitle">Khu vực dành riêng cho Quản trị viên hệ thống.</p>
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-visual">
+        <span class="glyph">🛠️</span>
+        <h2>Trang Quản trị hệ thống</h2>
+        <p>Khu vực dành riêng cho Quản trị viên: quản lý hồ sơ sinh viên và cập nhật điểm số theo từng môn học. Mọi thao tác đều được kiểm soát phiên đăng nhập chặt chẽ.</p>
+      </div>
+      <div class="auth-form-panel">
+        <h1>Đăng nhập Quản trị viên</h1>
+        <p class="subtitle">Vui lòng đăng nhập để vào trang quản trị.</p>
 
-      <?php if ($error): ?>
-        <div class="alert alert-error"><?= e($error) ?></div>
-      <?php endif; ?>
+        <?php if ($error): ?>
+          <div class="alert alert-error">⚠️ <?= e($error) ?></div>
+        <?php endif; ?>
 
-      <form method="post" action="login.php" novalidate>
-        <div class="form-group">
-          <label for="username">Tên đăng nhập</label>
-          <input type="text" id="username" name="username" value="<?= e($_POST['username'] ?? '') ?>" required autofocus>
-        </div>
-        <div class="form-group">
-          <label for="password">Mật khẩu</label>
-          <input type="password" id="password" name="password" required>
-        </div>
-        <button type="submit" class="btn btn-full">Đăng nhập</button>
-      </form>
-      <p style="text-align:center; margin-top:16px;"><a href="../index.php">&larr; Về trang chủ</a></p>
+        <form method="post" action="login.php" novalidate>
+          <div class="form-group">
+            <label for="username">Tên đăng nhập</label>
+            <input type="text" id="username" name="username" value="<?= e($_POST['username'] ?? '') ?>" required autofocus placeholder="admin">
+          </div>
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" name="password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-full">Đăng nhập</button>
+        </form>
+        <p style="text-align:center; margin-top:18px; font-size:14px;"><a href="../index.php">&larr; Về trang chủ</a></p>
+      </div>
     </div>
   </div>
 </body>
