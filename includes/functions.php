@@ -54,3 +54,20 @@ function verifyCsrfToken(?string $token): bool
     return is_string($token) && !empty($_SESSION['csrf_token'])
         && hash_equals($_SESSION['csrf_token'], $token);
 }
+
+/** Lưu một thông báo (flash message) để hiển thị 1 lần ở trang được redirect tới. */
+function flashSet(string $type, string $message): void
+{
+    $_SESSION['flash'] = ['type' => $type, 'message' => $message];
+}
+
+/** Lấy và xóa flash message hiện có, trả về null nếu không có. */
+function flashGet(): ?array
+{
+    if (empty($_SESSION['flash'])) {
+        return null;
+    }
+    $flash = $_SESSION['flash'];
+    unset($_SESSION['flash']);
+    return $flash;
+}

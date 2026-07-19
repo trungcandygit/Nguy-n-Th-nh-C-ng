@@ -31,10 +31,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $form['malop'] = trim($_POST['malop'] ?? '');
         $form['matkhau'] = (string) ($_POST['matkhau'] ?? '');
 
+        $ngaysinhHopLe = true;
+        if ($form['ngaysinh'] !== '') {
+            $ngaysinhTime = DateTime::createFromFormat('Y-m-d', $form['ngaysinh']);
+            if (!$ngaysinhTime) {
+                $ngaysinhHopLe = false;
+            } else {
+                $tuoi = $ngaysinhTime->diff(new DateTime())->y;
+                if ($ngaysinhTime > new DateTime() || $tuoi < 10 || $tuoi > 100) {
+                    $ngaysinhHopLe = false;
+                }
+            }
+        }
+
         if ($form['masv'] === '' || $form['hoten'] === '' || $form['malop'] === '') {
             $error = 'Vui lòng nhập đầy đủ Mã sinh viên, Họ tên và Lớp.';
         } elseif (!$isEdit && $form['matkhau'] === '') {
             $error = 'Vui lòng nhập mật khẩu cho sinh viên mới.';
+        } elseif (!$ngaysinhHopLe) {
+            $error = 'Ngày sinh không hợp lệ (phải là ngày trong quá khứ, tuổi từ 10 đến 100).';
         } else {
             $ngaysinh = $form['ngaysinh'] !== '' ? $form['ngaysinh'] : null;
 
@@ -70,6 +85,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ]);
                 }
 
+                flashSet('success', $isEdit
+                    ? 'Đã cập nhật thông tin sinh viên ' . $editingMasv . '.'
+                    : 'Đã thêm sinh viên ' . $form['masv'] . ' thành công.');
                 redirect('students.php');
             } catch (PDOException $ex) {
                 if ($ex->getCode() === '23000') {

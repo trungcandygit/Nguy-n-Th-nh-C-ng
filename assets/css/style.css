@@ -594,6 +594,24 @@ tbody tr:hover td {
   color: var(--danger);
 }
 
+.badge-neutral {
+  background: #f1f5f9;
+  color: var(--muted);
+}
+
+.sort-link {
+  color: inherit;
+}
+
+.sort-link:hover {
+  color: var(--primary);
+}
+
+.score-input.dirty {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
 .pagination {
   margin-top: 18px;
   display: flex;
@@ -620,4 +638,33 @@ footer.page-footer {
   color: var(--muted);
   font-size: 13px;
   margin: 30px 0 6px;
+}
+
+/* ------------------------------------------------------------------ */
+/* In bảng điểm (Print)                                                */
+/* ------------------------------------------------------------------ */
+
+@media print {
+  .sidebar,
+  .filter-bar,
+  .page-header button,
+  .page-header a.btn,
+  .pagination {
+    display: none !important;
+  }
+
+  .app-shell {
+    display: block;
+  }
+
+  .main-content {
+    padding: 0;
+    max-width: none;
+  }
+
+  .stat-card,
+  .table-wrap {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
 }
